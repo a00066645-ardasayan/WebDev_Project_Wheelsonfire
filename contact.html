@@ -1,0 +1,43 @@
+<p> Contact Form</p>
+
+
+<form name="myform" onsubmit="validateForm()"></form>
+<label for="first-name">First Name:</label>
+<input type="text" id="first-name" name="first-name" placeholder="First Name" required>
+<label for="last-name">Last Name:</label>
+<input type="text" id="last-name" name="last-name" placeholder="Last Name" required>
+<p> Email: <input type="email" name="email" placeholder="Email" required></p>
+<p> Reason for inquiry: <select name="reason">
+  <option value="general">General Inquiry</option>
+  <option value="technical support">Technical Support</option>
+  <option value="feedback">Feedback</option>
+</select>
+</p>
+
+<input type="hidden" name="redirect" value="file:///C:/Users/sayan/OneDrive%20-%20Technological%20University%20Dublin/index.html">
+<button type="submit">Submit</button>
+</form>
+
+<script>
+    function validateForm() {
+        event.preventDefault(); // Prevent form submission for validation
+        let firstname = document.forms["myform"]["first-name"].value;
+        let lastname = document.forms["myform"]["last-name"].value;
+        let email = document.forms["myform"]["email"].value;
+
+        if (firstname == "") {
+            alert("First name must be filled out");
+            return false;
+        }
+        if (lastname == "") {
+            alert("Last name must be filled out");
+            return false;
+        }
+        if (email == "") {
+            alert("Email must be filled out");
+            return false;
+        }
+        console.log(firstname, lastname, email);
+        return true;
+    }
+</script>
